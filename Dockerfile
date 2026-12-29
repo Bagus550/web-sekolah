@@ -30,6 +30,9 @@ RUN apk add --no-cache nginx supervisor bash curl \
 WORKDIR /var/www/html
 COPY . .
 COPY --from=vendor /app/vendor ./vendor
+RUN php artisan vendor:publish --tag=livewire:assets --force \
+    && php artisan filament:assets || true
+
 
 # --- [HAPUS BARIS INI jika tidak memakai Stage frontend di atas] ---
 COPY --from=frontend /app/public/build ./public/build
