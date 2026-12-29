@@ -9,8 +9,15 @@ RUN npm run build
 # --- [WAJIB untuk PHP/Composer] ---
 FROM composer:2 AS vendor
 WORKDIR /app
+
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --prefer-dist \
+    --optimize-autoloader \
+    --no-scripts \
+    --ignore-platform-reqs
 
 # --- [RUNTIME: Ubah versi PHP sesuai composer.json (8.2 / 8.3 / 8.4)]---
 FROM php:8.4-fpm-alpine
